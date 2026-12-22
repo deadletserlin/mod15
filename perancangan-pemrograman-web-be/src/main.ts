@@ -11,10 +11,15 @@ async function bootstrap() {
 
   // TODO: TP Soal 3 - baca origin CORS dari environment variable
   const corsOrigin = process.env.CORS_ORIGIN
-    ?.split(',')
-    .map((origin) => origin.trim());
+  ?.split(',')
+  .map((origin) => origin.trim());
 
-  app.enableCors({ origin: 'http://localhost:5173' });
+app.enableCors({
+  origin: corsOrigin ?? 'http://localhost:5173',
+  methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
+  allowedHeaders: 'Content-Type,Authorization',
+  credentials: true,
+});
 
   app.useGlobalPipes(
     new ValidationPipe({
