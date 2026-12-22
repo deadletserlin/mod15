@@ -11,15 +11,15 @@ async function bootstrap() {
 
   // TODO: TP Soal 3 - baca origin CORS dari environment variable
   const corsOrigin = process.env.CORS_ORIGIN
-  ?.split(',')
-  .map((origin) => origin.trim());
+    ?.split(',')
+    .map((origin) => origin.trim());
 
-app.enableCors({
-  origin: corsOrigin ?? 'http://localhost:5173',
-  methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
-  allowedHeaders: 'Content-Type,Authorization',
-  credentials: true,
-});
+  app.enableCors({
+    origin: corsOrigin ?? 'http://localhost:5173',
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
+    allowedHeaders: 'Content-Type,Authorization',
+    credentials: true,
+  });
 
   app.useGlobalPipes(
     new ValidationPipe({
@@ -28,11 +28,12 @@ app.enableCors({
       transform: true,
     }),
   );
+
   app.useGlobalFilters(new HttpExceptionFilter());
 
   // TODO: TP Soal 3 - baca port dari environment variable
-  const port = process.env.PORT ?? 3001;
-  await app.listen(3001);
+  const port = Number(process.env.PORT) || 3001;
+  await app.listen(port, '0.0.0.0');
 }
 
 bootstrap();
